@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一个零构建的静态站是怎么搭起来的 · BirdX</title>
+<meta name="description" content="不用框架、不用打包，只有 HTML / CSS / 一点点 JS 的取舍记录。">
+<meta name="theme-color" content="#f6f7fb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一个零构建的静态站是怎么搭起来的">
+<meta property="og:description" content="不用框架、不用打包，只有 HTML / CSS / 一点点 JS 的取舍记录。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('birdx-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">BX</span>
+      <span class="brand-name">BirdX <span>/ Cotbw</span></span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../works.html">作品</a>
+      <a href="../blog.html" aria-current="page">文章</a>
+      <a href="../cv/index.html">介绍</a>
+      <a href="../about.html">关于</a>
+      <a href="../links.html">友链</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-panel" id="mobile-nav" data-nav-panel>
+  <a href="../index.html">首页 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a href="../works.html">作品 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a href="../blog.html" aria-current="page">文章 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a href="../cv/index.html">介绍 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a href="../about.html">关于 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a href="../links.html">友链 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</div>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <header class="article-head">
+      <a class="link-more" href="../blog.html">← 回到文章列表</a>
+      <div class="mt-4"><span class="tag">前端</span></div>
+      <h1>一个零构建的静态站是怎么搭起来的</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-01">2026 年 12 月 1 日</time>
+        <span aria-hidden="true">·</span>
+        <span>约 5 分钟</span>
+        <span aria-hidden="true">·</span>
+        <span>BirdX</span>
+      </div>
+    </header>
+
+    <div class="article-cover">
+      <img src="../assets/img/work-2.jpg" alt="深海回声" width="1200" height="900">
+    </div>
+
+    <article class="prose">
+      <p>
+        这个网站没有构建步骤。没有 <code>npm install</code>，没有 <code>dist/</code> 目录，
+        也没有配置文件。改完 HTML 刷新浏览器，就是最终效果。
+      </p>
+
+      <p>
+        这篇记录一下为什么这么选，以及如果想改东西该从哪里下手。
+      </p>
+
+      <h2>为什么不用框架</h2>
+
+      <p>
+        Astro、Hugo、Next.js 都很好。但它们各自会引入一堆需要记住的东西：
+        目录约定、front matter、构建命令、依赖版本。
+        对一个只有五六个页面、一个人维护的网站来说，这些成本大于收益。
+      </p>
+
+      <p>
+        更重要的是：<strong>十年后这个文件夹还能直接双击打开</strong>。
+        不需要先装对 Node 版本。
+      </p>
+
+      <h2>目录结构</h2>
+
+      <pre><code>birdx-site/
+├── index.html            首页
+├── works.html            作品画廊（带筛选 + 灯箱）
+├── blog.html             文章列表
+├── about.html            关于
+├── links.html            友链
+├── cv/index.html         介绍（个人设定 / Buriwors 宇宙）
+├── 404.html              找不到页面时显示
+├── posts/                文章正文，一篇一个 .html
+│   ├── hello-world.html
+│   ├── why-i-draw.html
+│   └── how-this-site-is-built.html
+└── assets/
+    ├── css/style.css     全部样式，约 900 行
+    ├── js/main.js        主题切换、筛选、灯箱
+    └── img/              头像、作品图、favicon</code></pre>
+
+      <h2>三个关键的取舍</h2>
+
+      <h3>1. 深浅色用 CSS 变量，不写两套样式</h3>
+
+      <p>
+        所有颜色都定义在 <code>:root</code> 里，深色模式只覆盖这些变量。
+        组件本身完全不知道当前是什么主题。
+      </p>
+
+      <pre><code>:root {
+  --bg: #f6f7fb;
+  --text: #14161c;
+  --accent: #6d5efc;
+}
+
+html[data-theme="dark"] {
+  --bg: #0a0b10;
+  --text: #eef1f7;
+  --accent: #8b7dff;
+}</code></pre>
+
+      <p>
+        主题存在 <code>localStorage</code> 里，页面 <code>&lt;head&gt;</code>
+        中有一小段内联脚本先把它读出来，避免刷新时闪一下白屏。
+      </p>
+
+      <h3>2. 导航和页脚是复制的，不是组件</h3>
+
+      <p>
+        这意味着加一个导航项要改七个文件。听起来很傻，但换来的是：
+        任何页面单独打开都是完整的，不依赖 JavaScript 拼装。
+        如果以后嫌麻烦，可以再引入一点模板语法，现在没必要。
+      </p>
+
+      <h3>3. 图片就是图片</h3>
+
+      <p>
+        没有响应式图片管线，没有 WebP 转换。作品图统一按 1200×900 的 JPG 存，
+        加载时加 <code>loading="lazy"</code>。简单到不会出错。
+      </p>
+
+      <h2>怎么加一篇新文章</h2>
+
+      <ol>
+        <li>复制 <code>posts/hello-world.html</code>，改个文件名。</li>
+        <li>改 <code>&lt;title&gt;</code>、<code>&lt;h1&gt;</code>、日期和正文。</li>
+        <li>打开 <code>blog.html</code>，把其中一条 <code>&lt;a class="post-row"&gt;</code> 整段复制，粘到列表最上面，改标题和链接。</li>
+        <li>首页的「最近在写」也可以顺手更新一条。</li>
+      </ol>
+
+      <p>
+        就这样，不需要编译，也不需要重启任何东西。
+      </p>
+
+      <h2>代价是什么</h2>
+
+      <p>
+        代价是重复：导航、页脚、样式类名，都要手动保持同步。
+        但反过来想，能一眼看懂的重复，比看不懂的抽象更安全。
+      </p>
+
+      <p>
+        如果哪天这个网站长到五十个页面，我大概会后悔。
+        不过到那时候，再换工具也不迟。
+      </p>
+    </article>
+
+    <div class="article-foot">
+      <a class="link-more" href="../blog.html">← 全部文章</a>
+      <a class="link-more" href="why-i-draw.html">← 上一篇</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">BX</span> BirdX</div>
+        <p class="footer-desc">一只热爱编程和绘画的鸟。写点代码，画点画，偶尔记录。</p>
+      </div>
+      <nav class="footer-links" aria-label="页面">
+        <a href="../works.html">作品</a>
+        <a href="../blog.html">文章</a>
+        <a href="../cv/index.html">介绍</a>
+        <a href="../about.html">关于</a>
+        <a href="../links.html">友链</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://github.com/Cotbw" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:birdx.yinyouren@foxmail.com">邮箱</a>
+        <a href="#main">回到顶部 ↑</a>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© <span data-year>2026</span> BirdX · 内容仅供学习交流</span>
+      <span>手写 HTML / CSS / JS · 托管于 GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
