@@ -132,14 +132,14 @@ python -m http.server 8000
 
 ```html
 <a class="brand" href="index.html">
-  <span class="brand-mark" aria-hidden="true">BX</span>
   <span class="brand-name">BirdX <span>/ Cotbw</span></span>
 </a>
 ```
 
-- 方块里的字：`BX`
 - 主名：`BirdX`
 - 斜杠后面的小字：`/ Cotbw`（不想要就删掉内层 `<span>`）
+- 左侧原来的 `BX` 小方块已按你的要求去掉；想加回来就在 `<a class="brand">` 里放回一行
+  `<span class="brand-mark" aria-hidden="true">BX</span>`（样式还留着），页脚同理。
 
 ### 2.2 加一个导航项
 
